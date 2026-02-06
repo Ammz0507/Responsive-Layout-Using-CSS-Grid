@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Grid Dashboard</title>
+    <style>
+        :root {
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.2);
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .container {
+            display: grid;
+            height: 100vh;
+            gap: 20px;
+            padding: 20px;
+            grid-template-columns: 260px 1fr;
+            grid-template-rows: 80px 1fr 60px;
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-areas: "header" "main" "sidebar" "footer";
+                height: auto;
+            }
+        }
+
+        .box {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .header { 
+            grid-area: header; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+
+        .nav-links { display: flex; gap: 20px; }
+        
+        .nav-item { 
+            cursor: pointer; 
+            font-weight: 600; 
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+
+        .nav-item.active, .menu-link.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .sidebar { grid-area: sidebar; }
+        
+        .menu-link {
+            padding: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .menu-link:hover { background: var(--accent-glow); }
+
+        .main { 
+            grid-area: main; 
+            transition: opacity 0.3s ease;
+        }
+
+        .footer { grid-area: footer; text-align: center; font-size: 0.8rem; }
+
+        .badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="box header">
+            <div style="font-size: 1.5rem; font-weight: 800;">CORE_</div>
+            <nav class="nav-links">
+                <div class="nav-item" onclick="updateContent('process', this)">Process</div>
+                <div class="nav-item" onclick="updateContent('vault', this)">Vault</div>
+                <button onclick="alert('System Initialized!')" style="background:var(--accent); color:white; border:none; padding:8px 15px; border-radius:10px; cursor:pointer;">Get Started</button>
+            </nav>
+        </header>
+
+        <aside class="box sidebar">
+            <h3>Management</h3>
+            <div class="menu-link active" onclick="updateContent('dashboard', this)">Dashboard</div>
+            <div class="menu-link" onclick="updateContent('analytics', this)">Analytics</div>
+            <div class="menu-link" onclick="updateContent('settings', this)">Settings</div>
+        </aside>
+
+        <main class="box main" id="main-display">
+            <span class="badge">SYSTEM READY</span>
+            <h1>Welcome Back, Admin</h1>
+            <p>Select a module to view live data streams and grid configurations.</p>
+        </main>
+
+        <footer class="box footer">
+            Responsive Grid Project © 2026
+        </footer>
+    </div>
+
+    <script>
+        const dataMap = {
+            'process': {
+                title: "Active Process Flow",
+                badge: "STABLE",
+                desc: "Your system is currently processing grid-layer animations at 60fps.",
+                stats: ["Threads: 12 Active", "CPU: 14% Load"]
+            },
+            'vault': {
+                title: "Secure Data Vault",
+                badge: "ENCRYPTED",
+                desc: "All CSS configurations and media queries are stored in an encrypted hash.",
+                stats: ["Security: Level 5", "Backup: Completed"]
+            },
+            'dashboard': {
+                title: "Main Dashboard",
+                badge: "LIVE",
+                desc: "Real-time overview of your responsive layout performance and grid areas.",
+                stats: ["Health: 100%", "Nodes: 4 Online"]
+            },
+            'analytics': {
+                title: "Traffic Analytics",
+                badge: "SYNCED",
+                desc: "Tracking viewport changes and breakpoint triggers across mobile and desktop.",
+                stats: ["Mobile: 45%", "Desktop: 55%"]
+            },
+            'settings': {
+                title: "System Settings",
+                badge: "CONFIG",
+                desc: "Adjust grid-gap, primary colors, and border-radius settings for the entire UI.",
+                stats: ["Theme: Dark/Light", "Version: 2.1.0"]
+            }
+        };
+
+        function updateContent(key, element) {
+            const display = document.getElementById('main-display');
+            const data = dataMap[key];
+
+            document.querySelectorAll('.nav-item, .menu-link').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            element.classList.add('active');
+
+            display.style.opacity = '0';
+            
+            setTimeout(() => {
+                display.innerHTML = `
+                    <span class="badge">${data.badge}</span>
+                    <h1>${data.title}</h1>
+                    <p>${data.desc}</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">${data.stats[0]}</div>
+                        <div class="stat-card">${data.stats[1]}</div>
+                    </div>
+                `;
+                display.style.opacity = '1';
+            }, 200);
+        }
+    </script>
+</body>
+</html>

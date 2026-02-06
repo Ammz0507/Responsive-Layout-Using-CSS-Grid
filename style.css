@@ -1,0 +1,190 @@
+:root {
+    --glass: rgba(255, 255, 255, 0.7);
+    --accent: #6366f1;
+    --accent-glow: rgba(99, 102, 241, 0.3);
+    --text: #1e293b;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f0f2f5;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: fixed;
+    top: -10%; left: -10%;
+    width: 40%; height: 40%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    z-index: -1;
+    filter: blur(60px);
+}
+
+.grid-container {
+    display: grid;
+    gap: 24px;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    grid-template-columns: 280px 1fr 1fr;
+    grid-template-areas: 
+        "header header header"
+        "sidebar main main"
+        "sidebar extra extra"
+        "footer footer footer";
+}
+
+.item {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border-color: var(--accent);
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main-content { grid-area: main; background: linear-gradient(135deg, #ffffff, #f9faff); }
+.extra-content { grid-area: extra; display: flex; gap: 20px; }
+.footer { grid-area: footer; text-align: center; }
+
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+
+.badge {
+    background: var(--accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.glass-card {
+    flex: 1;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    border: 1px dashed #cbd5e1;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    background: white;
+    border-style: solid;
+    border-color: var(--accent);
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .grid-container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "header header"
+            "main main"
+            "sidebar extra"
+            "footer footer";
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "main" "extra" "sidebar" "footer";
+    }
+    .extra-content { flex-direction: column; }
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-item:hover { color: var(--accent); }
+
+.nav-item.active {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    color: var(--accent);
+}
+
+.menu-link {
+    padding: 12px 18px;
+    margin: 8px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.5);
+    padding-left: 25px;-
+}
+
+.menu-link.active {
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 10px 20px var(--accent-glow);
+}
+
+.contact-btn {
+    background: var(--primary);
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.contact-btn:active {
+    transform: scale(0.92); 
+}
+
+.contact-btn:hover {
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+#display-area {
+    transition: opacity 0.3s ease;
+}
+
+.main-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: var(--accent-glow);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
